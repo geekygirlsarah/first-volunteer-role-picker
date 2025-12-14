@@ -1,0 +1,82 @@
+---
+layout: null
+title: Volunteer Role Matcher
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+      .muted { color: var(--muted-color); }
+      .score { font-weight: 600; }
+      details > summary { cursor: pointer; }
+      .grid { display: grid; gap: 0.75rem; }
+      @media (min-width: 768px) {
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+      }
+      .tag { display:inline-block; padding: .15rem .5rem; border-radius: .5rem; background: var(--muted-border-color); font-size:.8rem; }
+      .small { font-size: .9rem; }
+      /* Wizard steps */
+      fieldset { display: none; margin: 0; }
+      fieldset.active { display: block; }
+      .actions { display: flex; gap: .5rem; }
+      /* Tighter vertical rhythm */
+      h1 { margin-bottom: .5rem; }
+      h2, h3 { margin: .5rem 0 .25rem; }
+      p { margin: .25rem 0; }
+      #results { margin-top: 0.75rem; }
+      #results section { margin: .5rem 0; }
+      #results .grid { gap: 0.75rem; }
+      article { padding: .75rem; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>{{ title or 'Volunteer Role Matcher' }}</h1>
+      <p class="muted">Answer a few quick questions and we’ll suggest volunteer roles that fit your preferences.</p>
+
+      <form id="wizard" class="grid">
+        {% set S = criteria.scale %}
+        {% for c in criteria.criteria %}
+          <fieldset class="step">
+            <legend>{{ c.question }}</legend>
+            {% set opts = c.options or S.options %}
+            <div class="grid grid-2">
+              {% for opt in opts %}
+              <label>
+                <input type="radio" name="{{ c.key }}" value="{{ opt.value }}" required>
+                {{ opt.label }}
+              </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+        <div class="actions">
+          <button id="prevBtn" class="secondary" type="button">Back</button>
+          <button id="nextBtn" type="button">Next</button>
+          <button id="submitBtn" type="submit" style="display:none">See my matches</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+      </form>
+
+      <section id="results" hidden>
+        <h2>Matches</h2>
+        <p class="small muted">Scores are based on how closely a role’s ratings match your answers (higher is better).</p>
+        <div id="programResults"></div>
+        <div class="actions">
+          <button id="startOver" type="button" class="secondary">Start over</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Inline data for simplicity — kept in JSON under src/_data
+      window.CRITERIA = {{ criteria | dump | safe }};
+      window.ROLES = {{ roles.roles | dump | safe }};
+    </script>
+    <script src="/assets/js/wizard.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,106 @@
+{
+  "title": "Volunteer Role Matcher",
+  "programs": [
+    { "key": "FRC", "label": "FIRST Robotics Competition" },
+    { "key": "FTC", "label": "FIRST Tech Challenge" },
+    { "key": "FLL", "label": "FIRST LEGO League" },
+    { "key": "OTHER", "label": "Other/Offseason" }
+  ],
+  "scale": {
+    "key": "default",
+    "label": "Default",
+    "options": [
+      { "label": "Low", "value": 0 },
+      { "label": "Medium", "value": 1 },
+      { "label": "High", "value": 2 }
+    ]
+  },
+  "criteria": [
+    {
+      "key": "fieldAction",
+      "question": "Do you want to be on the field in the action?",
+      "help": "Field-side roles are right next to the matches.",
+      "options": [
+        { "label": "No", "value": 0 },
+        { "label": "Yes", "value": 2 }
+      ]
+    },
+    {
+      "key": "keyRoleTraining",
+      "question": "Are you interested in a key role (with training)?",
+      "help": "Key roles (FTA, Head Ref, LRI, etc.) require training.",
+      "options": [
+        { "label": "No", "value": 0 },
+        { "label": "Yes", "value": 2 }
+      ]
+    },
+    {
+      "key": "youthInteraction",
+      "question": "How much direct youth interaction do you prefer?",
+      "help": "Think about how much you want to interact with students.",
+      "options": [
+        { "label": "None", "value": 0 },
+        { "label": "Light", "value": 1 },
+        { "label": "Lots", "value": 2 }
+      ]
+    },
+    {
+      "key": "quietRoom",
+      "question": "How quiet should the role environment be?",
+      "help": "Noisy field vs. a room of peace and quiet.",
+      "options": [
+        { "label": "Noisy", "value": 0 },
+        { "label": "Somewhat quiet", "value": 1 },
+        { "label": "Very quiet", "value": 2 }
+      ]
+    },
+    {
+      "key": "physicalActivity",
+      "question": "Preferred physical activity level?",
+      "help": "High may involve lifting, carrying, or frequent movement.",
+      "options": [
+        { "label": "None", "value": 0 },
+        { "label": "Moderate", "value": 1 },
+        { "label": "High", "value": 2 }
+      ]
+    },
+    {
+      "key": "standingOk",
+      "question": "Are you okay with mostly standing?",
+      "help": "Some roles are seated; many are standing.",
+      "options": [
+        { "label": "No", "value": 0 },
+        { "label": "Yes", "value": 2 }
+      ]
+    },
+    {
+      "key": "walkingOk",
+      "question": "Are you okay with walking around for the role?",
+      "help": "Some roles require frequent walking between areas.",
+      "options": [
+        { "label": "No", "value": 0 },
+        { "label": "Yes", "value": 2 }
+      ]
+    },
+    {
+      "key": "technical",
+      "question": "Do you prefer technical or non-technical work?",
+      "help": "Either is fine for many roles.",
+      "options": [
+        { "label": "Non-technical", "value": 0 },
+        { "label": "Either", "value": 1 },
+        { "label": "Technical", "value": 2 }
+      ]
+    },
+    {
+      "key": "whenWork",
+      "question": "When do you want to work?",
+      "help": "Before the event, day-of, or both.",
+      "options": [
+        { "label": "Day-of only", "value": 0 },
+        { "label": "Before and day-of", "value": 1 },
+        { "label": "Before event", "value": 2 }
+      ]
+    }
+  ]
+}
